@@ -260,11 +260,69 @@ h1 {
   right: 0;
   width: 96px;
   aspect-ratio: 160 / 184;
+  cursor: help;
+}
+
+/* The static drawing sits on a pseudo-element so the mask doesn't clip the tooltip */
+.lorenz::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: var(--purple);
   opacity: 0.6;
   -webkit-mask: url(assets/lorenz.svg) center / contain no-repeat;
   mask: url(assets/lorenz.svg) center / contain no-repeat;
-  pointer-events: none;
+}
+
+/* What the drawing is, on hover or keyboard focus */
+.lorenz-tip {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 32px));
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--line);
+  color: var(--fg);
+  font-size: 12px;
+  cursor: auto;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 -4px;
+  transition: opacity 160ms var(--ease), translate 160ms var(--ease), visibility 160ms;
+}
+
+.lorenz-tip p {
+  margin: 0;
+}
+
+.lorenz-tip p + p {
+  margin-top: 6px;
+}
+
+.lorenz:not(.live) .live-only {
+  display: none;
+}
+
+.lorenz:hover .lorenz-tip,
+.lorenz:focus-visible .lorenz-tip {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+}
+
+/* Keeps the cyan the canvas reads from outline-color */
+.lorenz:focus-visible {
+  outline-width: 2px;
+  outline-style: dashed;
+}
+
+/* Out of the way while dragging */
+.lorenz:has(canvas:active) .lorenz-tip {
+  opacity: 0;
+  visibility: hidden;
 }
 
 /* Sections: two columns on wide screens */
@@ -443,16 +501,15 @@ h2 span {
 }
 
 /* Live 3D version drawn by script.js */
+.lorenz.live::before {
+  display: none;
+}
+
 .lorenz.live {
-  -webkit-mask: none;
-  mask: none;
-  background: none;
-  opacity: 1;
   aspect-ratio: 1;
   width: 168px;
   top: -20px;
   right: -12px;
-  pointer-events: auto;
   cursor: grab;
   touch-action: none;
 }

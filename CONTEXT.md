@@ -25,6 +25,7 @@ Former professor and researcher at the Universidad de Guadalajara (synchronizati
 - A green "boot ZapataOS" button in the header is the way into `desktop/`.
 - One drawing: a Lorenz attractor (`assets/lorenz.svg`) used as a CSS mask, in purple. With JS it becomes a 3D
   canvas with six coupled Lorenz systems on it that synchronize and desynchronize (nodes pink, edges cyan).
+  Hovering or focusing it shows a tooltip (`.lorenz-tip`) saying what it is and why it's there.
 - Follows the system color scheme; footer button overrides it (`<meta name="color-scheme">` + `localStorage`).
 - Contact icons are inline SVGs from Font Awesome Free (CC BY 4.0), no icon font on the main page.
 

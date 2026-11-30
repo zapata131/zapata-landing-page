@@ -34,7 +34,13 @@
 <body>
   <main class="page">
     <header class="intro">
-      <div class="lorenz" aria-hidden="true"></div>
+      <div class="lorenz" role="img" tabindex="0" aria-label="Atractor de Lorenz" aria-describedby="lorenz-tip">
+        <div class="lorenz-tip" id="lorenz-tip" role="tooltip">
+          <p>Un atractor de Lorenz: tres ecuaciones de 1963 cuyas soluciones nunca se repiten ni se estabilizan. Dos inicios casi iguales terminan en trayectorias distintas.</p>
+          <p>Está aquí porque investigué cómo se sincronizan las redes de sistemas caóticos, y este es el sistema de mi artículo de 2013.</p>
+          <p class="live-only">Los seis puntos son sistemas de Lorenz acoplados. Con el acoplamiento encendido se sincronizan en un solo punto; apagado, se separan. Arrastra para girarlo, haz clic para cambiar el acoplamiento.</p>
+        </div>
+      </div>
       <p class="prompt" aria-hidden="true">~/zapata131 $ whoami</p>
       <h1>José Luis <span class="hl">Zapata</span></h1>
       <p class="bio">Technical writer en <span class="hl-c">Google</span>, en Múnich. Antes fui profesor e investigador de redes caóticas en la Universidad de Guadalajara. Mexicano, juego muchos juegos de mesa. Mis amigos me dicen Zapata.</p>

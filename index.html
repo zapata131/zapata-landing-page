@@ -34,7 +34,13 @@
 <body>
   <main class="page">
     <header class="intro">
-      <div class="lorenz" aria-hidden="true"></div>
+      <div class="lorenz" role="img" tabindex="0" aria-label="Lorenz attractor" aria-describedby="lorenz-tip">
+        <div class="lorenz-tip" id="lorenz-tip" role="tooltip">
+          <p>A Lorenz attractor: three equations from 1963 whose solutions never repeat and never settle. Two starts that are almost equal end up on different paths.</p>
+          <p>It's here because I used to research how networks of chaotic systems synchronize, and this is the system from my 2013 paper.</p>
+          <p class="live-only">The six dots are coupled Lorenz systems. With the coupling on they synchronize into one point; with it off they drift apart. Drag to rotate, click to switch the coupling.</p>
+        </div>
+      </div>
       <p class="prompt" aria-hidden="true">~/zapata131 $ whoami</p>
       <h1>José Luis <span class="hl">Zapata</span></h1>
       <p class="bio">Technical writer at <span class="hl-c">Google</span> in Munich. Former professor and researcher in chaotic networks at the Universidad de Guadalajara. From Mexico, plays a lot of board games. My friends call me Zapata.</p>
