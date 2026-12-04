@@ -22,17 +22,20 @@ jobs:
       - name: Get latest code
         uses: actions/checkout@v6
 
+      - name: Check that English and Spanish pages match
+        run: python3 .github/check-sync.py
+
       - name: Prepare deployment files
         run: |
           mkdir deploy
-          cp index.html styles.css script.js deploy/
+          cp index.html 404.html styles.css script.js deploy/
           cp -r icons assets desktop es deploy/
 
       - name: Check that every local link resolves
         run: |
           cd deploy
           status=0
-          for page in index.html es/index.html desktop/index.html; do
+          for page in index.html es/index.html desktop/index.html 404.html; do
             dir=$(dirname "$page")
             for ref in $(grep -oE '(href|src)="[^"#?]+"' "$page" | sed -E 's/^(href|src)="//; s/"$//' | grep -vE '^(https?:|mailto:|//)'); do
               target="$dir/$ref"

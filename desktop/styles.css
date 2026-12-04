@@ -1,3 +1,44 @@
+/* Fonts served from this site instead of Google Fonts. SIL OFL, see assets/fonts/. */
+@font-face {
+  font-family: 'Fira Code';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('../assets/fonts/fira-code-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Fira Code';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('../assets/fonts/fira-code-greek-wght-normal.woff2') format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../assets/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Inline SVG icons (Font Awesome Free paths): sized by font-size and colored by color, like the icon font was */
+.fa {
+  display: inline-block;
+  height: 1em;
+  width: auto;
+  vertical-align: -0.125em;
+  overflow: visible;
+}
+
+.fa[hidden] {
+  display: none;
+}
+
 /* Dracula Theme Colors */
 :root {
   --bg-color: #282a36;
@@ -216,11 +257,11 @@ body {
   text-align: center;
 }
 
-.icon i {
+.icon .fa {
   font-size: 40px;
   color: var(--cyan);
   margin-bottom: 6px;
-  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.5));
 }
 
 .icon-text {
@@ -237,9 +278,9 @@ body {
   color: var(--bg-color);
 }
 
-.icon.selected i {
+.icon.selected .fa {
   color: var(--pink);
-  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8);
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.8));
 }
 
 /* Window */
@@ -642,7 +683,7 @@ button.title-bar-btn:focus-visible,
   color: var(--comment);
 }
 
-.trash-list i {
+.trash-list .fa {
   color: var(--cyan);
   width: 14px;
 }
@@ -787,4 +828,46 @@ button.title-bar-btn:focus-visible,
   font: 400 10px var(--font-code);
   color: var(--comment);
   text-align: center;
+}
+
+/* Booting ZapataOS from the home page: the old page collapses to a line and goes dark like a
+   CRT switching off, then the desktop (or its boot screen) fades in. Leaving uses the home page's fade. */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+::view-transition {
+  background: #000;
+}
+
+::view-transition-old(root) {
+  animation: crt-off 0.45s cubic-bezier(0.6, 0, 0.9, 0.4) both;
+}
+
+::view-transition-new(root) {
+  animation: crt-on 0.3s 0.4s ease-out both;
+}
+
+@keyframes crt-off {
+  60% {
+    transform: scale(1, 0.004);
+    filter: brightness(3);
+  }
+
+  100% {
+    transform: scale(0, 0.004);
+    filter: brightness(6);
+  }
+}
+
+@keyframes crt-on {
+  from {
+    opacity: 0;
+  }
 }
