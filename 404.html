@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>404 · ZapataOS</title>
+  <!-- Served at any path, so every URL here is absolute. -->
+  <link rel="icon" href="/icons/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: 'Fira Code';
+      font-display: swap;
+      font-weight: 300 700;
+      src: url('/assets/fonts/fira-code-latin-wght-normal.woff2') format('woff2');
+    }
+
+    :root {
+      color-scheme: dark;
+      --green: #50fa7b;
+      --fg: #f8f8f2;
+      --muted: #6272a4;
+      --pink: #ff79c6;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: #000;
+      color: var(--green);
+      font: 15px/1.7 'Fira Code', ui-monospace, 'SF Mono', Menlo, monospace;
+      /* Otherwise Fira Code draws "0x" as "0×" */
+      font-variant-ligatures: none;
+    }
+
+    main {
+      max-width: 72ch;
+      padding: 32px;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .stop {
+      display: inline-block;
+      margin: 1.2em 0;
+      padding: 0 0.6ch;
+      background: var(--green);
+      color: #000;
+      font-weight: 600;
+    }
+
+    .path {
+      color: var(--pink);
+      overflow-wrap: anywhere;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    ul {
+      margin: 1.2em 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li::before {
+      content: '* ';
+    }
+
+    a {
+      color: var(--fg);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--pink);
+      outline-offset: 2px;
+    }
+
+    .cursor {
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <p>ZAPATA BIOS v1.1  (c) 1991-2026 Zapata Corp.</p>
+    <p class="stop">*** STOP: 0x00000194 PAGE_NOT_FOUND</p>
+    <p>A fatal exception 404 has occurred at <span class="path" id="path">this address</span>.</p>
+    <p>The page was moved, renamed, or never existed. Nothing was lost.</p>
+    <ul>
+      <li><a href="/">Return to zapata131.com</a></li>
+      <li><a href="/desktop/">Boot ZapataOS</a></li>
+      <li><a href="/es/" hreflang="es" lang="es">Ir a la versión en español</a></li>
+    </ul>
+    <p class="muted">0x194 is 404 in hexadecimal.</p>
+    <p>&nbsp;</p>
+    <p>Press any key to return home, or B to go back<span class="cursor" aria-hidden="true">_</span></p>
+  </main>
+
+  <script>
+    document.getElementById('path').textContent = location.pathname;
+    addEventListener('keydown', (e) => {
+      // Leave Tab, modifiers and keys on a focused link alone, so keyboard users can still pick a link.
+      if (e.metaKey || e.ctrlKey || e.altKey || e.key === 'Tab' || e.key === 'Shift' || e.target.closest('a')) return;
+      if (e.key === 'b' || e.key === 'B') history.back();
+      else location.href = '/';
+    });
+  </script>
+</body>
+
+</html>

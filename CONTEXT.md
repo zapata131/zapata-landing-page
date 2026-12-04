@@ -15,7 +15,7 @@ Former professor and researcher at the Universidad de Guadalajara (synchronizati
     *Mathematics* 8(11), 1939, 2020. doi:10.3390/math8111939
   - Solís-Perales, Zapata. "Synchronization of Complex Networks with Negative Couplings." PHYSCON 2013.
   - Simulations: `simulation-chaotic-systems-negative-couplings`, `simulation-synchronization-network-inhibitory-neurons`
-- **Contact**: joseluis@zapata131.com, GitHub, LinkedIn, Bluesky (`zapata131.bsky.social`), Instagram
+- **Contact**: joseluis@zapata131.com, GitHub, LinkedIn, Bluesky (`@zapata131.com`, verified with a `_atproto` TXT record in Neubox DNS), Instagram
 
 ## Design
 
@@ -27,7 +27,16 @@ Former professor and researcher at the Universidad de Guadalajara (synchronizati
   canvas with six coupled Lorenz systems on it that synchronize and desynchronize (nodes pink, edges cyan).
   Hovering or focusing it shows a tooltip (`.lorenz-tip`) saying what it is and why it's there.
 - Follows the system color scheme; footer button overrides it (`<meta name="color-scheme">` + `localStorage`).
-- Contact icons are inline SVGs from Font Awesome Free (CC BY 4.0), no icon font on the main page.
+- Contact icons are inline SVGs from Font Awesome Free (CC BY 4.0), no icon font anywhere, ZapataOS included.
+- Fonts are self-hosted in `assets/fonts/` (no Google Fonts: the server is in Germany, visitors' IPs stay here).
+- Favicon: the attractor in purple on a Dracula tile (`icons/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`).
+- 404: `404.html`, a ZapataOS crash screen (`STOP: 0x00000194`, 0x194 = 404).
+
+## Hosting
+
+zapata131.com shares its web root with the BufferBuffer WordPress install. Don't deploy `robots.txt`,
+`sitemap.xml`, `.htaccess` or a root `favicon.ico`: they would replace BufferBuffer's. Unknown URLs are
+currently answered by WordPress, so `404.html` only shows up once the host routes zapata131.com 404s to it.
 
 ## Writing rules
 

@@ -12,11 +12,12 @@ Google, former researcher in complex networks, board game person.
 ```text
 index.html      English page
 es/index.html   Spanish page (shares styles.css and script.js)
+404.html        "Page not found" as a ZapataOS crash screen (self-contained, absolute paths)
 styles.css      Layout and the Dracula/Alucard palette
-script.js       Theme toggle and the random quote in the footer
-assets/         Open Graph image and the Lorenz attractor drawing
+script.js       Theme toggle, the random quote in the footer, the attractor, and a note in the console
+assets/         Open Graph image, the Lorenz attractor drawing, and the self-hosted fonts
 desktop/        ZapataOS, a fake retro desktop linked from the footer
-icons/          Favicon
+icons/          Favicon (SVG and ICO) and the Apple touch icon
 ```
 
 Plain HTML, CSS, and JavaScript. No build step.
@@ -36,7 +37,14 @@ the attractor needs a server.
   choice in `localStorage` only when it differs from the system, so pressing it again goes back to following
   the system.
 - **Languages.** Edit both `index.html` and `es/index.html` when content changes. They point to each other with
-  `hreflang` links.
+  `hreflang` links. The deploy fails if the two pages have a different number of list items in any section or
+  link to different URLs; run `python3 .github/check-sync.py` to check before pushing.
+- **Fonts.** Fira Code (and Inter in ZapataOS) are served from `assets/`, not from Google Fonts,
+  so visiting the page sends no requests to third parties.
+- **Page transitions.** Going between English and Spanish, or back from ZapataOS, cross-fades. Booting ZapataOS
+  collapses the page like a CRT switching off (`desktop/styles.css`). Chrome, Edge and Safari 18.2+; other
+  browsers and reduced motion get a normal page load.
+- **Console.** Opening DevTools on the home page prints the attractor in Braille dots and a link to this repo.
 - **The drawing.** `assets/lorenz.svg` is the x–z projection of a Lorenz attractor (σ = 10, ρ = 28, β = 8/3),
   the system used in the 2013 negative-couplings paper. `script.js` replaces it with a canvas that integrates
   the system in 3D and spins it slowly; you can drag it to turn it. On top of it runs a network of six coupled
@@ -50,7 +58,7 @@ the attractor needs a server.
   Yellow button or double-click on a title bar rolls a window up, Esc closes it, View > Clean Up Windows
   resets the layout. The terminal has history, Tab completion, `open <app>`, `roll 3d6`, `lorenz 20` and a
   few jokes; try `help`. Windows stack on phones.
-- **Icons.** Contact icons are inline SVGs from [Font Awesome Free](https://fontawesome.com/license/free)
+- **Icons.** Contact icons (and every icon in ZapataOS) are inline SVGs from [Font Awesome Free](https://fontawesome.com/license/free)
   (CC BY 4.0).
 
 ## Deploy

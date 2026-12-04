@@ -330,7 +330,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const list = $('trash-list');
     if (!list.children.length) return showModal("Trash is empty. You're a very organized user.");
     list.replaceChildren();
-    $('trash-icon').querySelector('i').className = 'far fa-trash-can';
+    // SVG elements have no .hidden property, so set the attribute (styled by .fa[hidden])
+    $('trash-icon').querySelectorAll('.fa').forEach(icon => icon.toggleAttribute('hidden', icon.dataset.state === 'full'));
     showModal('5 items deleted.\nThe glassmorphism era is officially over.');
   });
 

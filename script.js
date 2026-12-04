@@ -120,6 +120,33 @@ if (box) {
     box.hidden = false;
 }
 
+// For whoever opens DevTools: the attractor in Braille dots (x–z projection, rho = 28) and where the source lives.
+(() => {
+    const art = [
+        '⠀⠀⢀⡤⢤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣶⣖⡆⠀⠀',
+        '⠀⠀⢸⠀⣠⣌⡳⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣿⠟⠒⣎⣿⠀⠀',
+        '⠀⠀⢸⢰⣿⣻⣿⣮⡳⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⡿⣫⣔⣒⡆⢸⡿⠀⠀',
+        '⠀⠀⠘⡼⣿⣷⠛⠿⣿⣮⡣⡀⠀⠀⠀⠀⠀⠀⣠⣾⣿⡿⠋⠁⢸⡇⣾⡇⠀⠀',
+        '⠀⠀⠀⢇⣿⣿⠀⠀⠘⢿⣿⣝⢦⠀⠀⠀⢀⣼⣟⣵⠟⠀⠀⠀⢸⣇⣿⠁⠀⠀',
+        '⠀⠀⠀⢸⢸⣿⡄⠀⠀⠀⠻⣿⣦⠳⡄⣠⣿⢏⣾⠃⠀⠀⠀⠀⣿⣹⡏⠀⠀⠀',
+        '⠀⠀⠀⠀⢧⢿⣷⠀⠀⠀⠀⢹⣿⣧⣽⣿⢃⣾⠃⠀⠀⠀⠀⣸⣯⣿⠁⠀⠀⠀',
+        '⠀⠀⠀⠀⠘⡜⣿⣧⠀⠀⠀⠀⣿⣿⣯⠿⣜⡇⠀⠀⠀⠀⣰⡟⣾⠇⠀⠀⠀⠀',
+        '⠀⠀⠀⠀⠀⠹⡹⣿⣷⣄⠀⢀⣟⣿⣿⣀⢿⡄⠀⠀⠀⣰⡟⣼⡟⠀⠀⠀⠀⠀',
+        '⠀⠀⠀⠀⠀⠀⠱⡹⣿⣿⣭⣽⢿⣷⣿⣿⠘⡟⠤⠤⣾⠟⣼⡿⠀⠀⠀⠀⠀⠀',
+        '⠀⠀⠀⠀⠀⠀⠀⠳⡈⠻⣷⣶⣿⢿⡼⣯⡇⠙⠒⠚⢡⢾⡿⠁⠀⠀⠀⠀⠀⠀',
+        '⠀⠀⠀⠀⠀⠀⠀⠀⠙⢦⠈⠉⠱⢋⡇⢿⡝⠦⠤⢖⣵⠟⠀⠀⠀⠀⠀⠀⠀⠀',
+        '⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠦⠤⠞⠀⠸⣝⣒⣒⠿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+        '⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
+    ].join('\n');
+    const es = document.documentElement.lang === 'es';
+    console.log('%c' + art, 'color: #bd93f9; line-height: 1.15');
+    console.log(
+        '%c' + (es ? 'Encontraste el código fuente. Está en GitHub:' : 'You found the source. It\'s on GitHub:') +
+        '\n%chttps://github.com/zapata131/zapata-landing-page',
+        'color: #50fa7b; font-family: monospace', 'font-family: monospace'
+    );
+})();
+
 // Lorenz attractor in 3D with a small network on it: six coupled Lorenz systems, drawn as nodes
 // joined by their edges. With the coupling on they synchronize and the graph shrinks to one point;
 // with it off they drift apart. It switches by itself, or on click. Drag to turn it.
