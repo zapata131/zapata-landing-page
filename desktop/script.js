@@ -378,7 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {
       openWindow(apps[arg]);
       return `Opening ${arg}...`;
     },
-    projects: () => 'el Meeple (elmeeple.com), MTTN AutoSubs, MTTN PaperCraft Studio, Shelf Shuffler, technicalwriting.link, BufferBuffer, La Matatena. Run: open bsides',
+    projects: () => 'el Meeple (elmeeple.com), MTTN AutoSubs, MTTN PaperCraft Studio, Shelf Shuffler, Board Game Challenge Tracker, technicalwriting.link, BufferBuffer, La Matatena. Run: open bsides',
     papers: () => '2020  Synchronization in Time-Varying and Evolving Complex Networks. Mathematics 8(11).\n2013  Synchronization of Complex Networks with Negative Couplings. PHYSCON 2013.\nRun: open research',
     docs: () => 'developer.chrome.com/authors/zapata',
     contact: () => 'joseluis@zapata131.com',
