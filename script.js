@@ -3,6 +3,7 @@
 const meta = document.querySelector('meta[name="color-scheme"]');
 const toggle = document.querySelector('.theme-toggle');
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const track = (name, params) => { if (typeof gtag === 'function') gtag('event', name, params); };
 
 function rendered() {
     return meta.content === 'light dark' ? (systemDark.matches ? 'dark' : 'light') : meta.content;
@@ -22,8 +23,21 @@ if (toggle) {
             else localStorage.setItem('color-scheme', target);
         } catch (e) { /* storage blocked: still switch for this visit */ }
         apply(target === system ? null : target);
+        track('theme_toggle', { theme: target });
     });
 }
+
+// Track ZapataOS boot button and language switches
+document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (href.includes('desktop/')) {
+        track('boot_zapata_os', { page_lang: document.documentElement.lang || 'en' });
+    } else if (link.hasAttribute('hreflang')) {
+        track('language_switch', { target_lang: link.getAttribute('hreflang') });
+    }
+});
 
 addEventListener('storage', (e) => {
     if (e.key === 'color-scheme') apply(e.newValue);
@@ -255,7 +269,15 @@ if (box) {
         pitch = Math.max(-1.3, Math.min(1.3, dragging.pitch + (e.clientY - dragging.y) * 0.02));
     });
     // A click that isn't a drag switches the coupling.
-    canvas.addEventListener('pointerup', () => { if (dragging && !dragging.moved) setCoupled(!coupled); });
+    canvas.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        if (!dragging.moved) {
+            setCoupled(!coupled);
+            track('lorenz_interact', { action: 'toggle_coupling', coupled });
+        } else {
+            track('lorenz_interact', { action: 'rotate' });
+        }
+    });
     canvas.addEventListener('lostpointercapture', () => { dragging = null; });
 
     function project(p, cy, sy, cp, sp, s) {
