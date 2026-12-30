@@ -37,11 +37,13 @@ document.addEventListener('DOMContentLoaded', () => {
   ['bio-window', 'projects-window', 'socials-window'].forEach(id => bringToFront($(id)));
 
   // ---------- Boot screen ----------
+  const currentYear = new Date().getFullYear();
+  const level = currentYear - 1987;
   const boot = $('boot');
   const bootLog = $('boot-log');
   const bootLines = [
-    'ZAPATA BIOS v1.1  (c) 1991-2026 Zapata Corp.',
-    'CPU: 1x Human/Nerd, Lvl. 40 ............ OK',
+    `ZAPATA BIOS v1.3  (c) 1987-${currentYear} Zapata Corp.`,
+    `CPU: 1x Human/Nerd, Lvl. ${level} ............ OK`,
     'Memory test: 640K should be enough ..... OK',
     'Checking node_modules .................. 0 bytes (nice)',
     'Detecting drives: /dev/docs /dev/boardgames /dev/research',
@@ -158,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
   modalBtn.addEventListener('click', hideModal);
 
   $('about-os').addEventListener('click', () => {
-    showModal('ZapataOS 1.1.0\n[Strange Attractor Edition]\n\nApps: identity, b-sides, research, lorenz, network, terminal\nUptime: since 1985\nStatus: STABLE (mostly)');
+    showModal('ZapataOS 1.1.0\n[Strange Attractor Edition]\n\nApps: identity, b-sides, research, lorenz, network, terminal\nUptime: since 1987\nStatus: STABLE (mostly)');
   });
 
   $('reboot-os').addEventListener('click', () => {
@@ -421,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'pattern <name>    dither, grid, slate, terminal',
       'date, clear, reboot, exit',
     ].join('\n'),
-    whoami: () => 'José Luis Zapata | Technical writer at Google, Munich | Lvl. 40 Human/Nerd',
+    whoami: () => `José Luis Zapata | Technical writer at Google, Munich | Lvl. ${level} Human/Nerd`,
     ls: () => Object.keys(files).join('  ') + '  identity.exe  b-sides.log  network.sh',
     cat: (arg) => files[arg] ?? (arg ? `cat: ${arg}: No such file` : 'usage: cat <file>'),
     open: (arg) => {
