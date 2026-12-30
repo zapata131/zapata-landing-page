@@ -46,14 +46,18 @@ document.addEventListener('DOMContentLoaded', () => {
     'Checking node_modules .................. 0 bytes (nice)',
     'Detecting drives: /dev/docs /dev/boardgames /dev/research',
     'Mounting /dev/boardgames ............... WARNING: shelf at 98% capacity',
+    'Checking BGG shelf of shame ............ ERROR: integer overflow',
     'Checking Catan dice fairness ........... suspicious, proceeding anyway',
     'Loading identity.exe ................... OK',
     'Loading b-sides.log .................... OK',
     'Mounting research.pdf (read-only) ...... OK',
     'Integrating Lorenz system (rho=28) ..... chaotic, as expected',
     'Calibrating passive voice detector ..... 3 offenses found (fixed)',
+    'Verifying Oxford comma ................. enabled, enforced, and non-negotiable',
+    'Warming up DaVinci Resolve ............. fans at 4000 RPM',
     'Syncing Bell & Bar (offline-only) ...... skipping cloud, lifting heavy',
     'Locale: es_MX running on de_DE ......... craving tacos',
+    'Syncing with Deutsche Bahn API ......... delayed (+47 min)',
     'Starting ZapataOS ...................... READY',
   ];
   let bootTimer = null;
