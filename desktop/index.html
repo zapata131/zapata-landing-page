@@ -66,6 +66,8 @@
         <div class="dropdown-item" data-open="terminal">Terminal.exe</div>
         <div class="dropdown-divider"></div>
         <div class="dropdown-item" data-open="dice">Dice.app</div>
+        <div class="dropdown-item" data-open="kallax">Kallax.app</div>
+        <div class="dropdown-item" data-open="reversi">Reversi.app</div>
       </div>
     </div>
     <div class="menubar-item" style="margin-left: auto;" id="system-clock" title="Click for the date">--:--</div>
@@ -116,6 +118,23 @@
     <div class="icon" role="button" tabindex="0" data-window="dice-window" style="top: 230px; right: 120px;">
       <svg class="fa" viewBox="0 0 640 512" aria-hidden="true"><path fill="currentColor" d="M274.9 34.3c-28.1-28.1-73.7-28.1-101.8 0L34.3 173.1c-28.1 28.1-28.1 73.7 0 101.8L173.1 413.7c28.1 28.1 73.7 28.1 101.8 0L413.7 274.9c28.1-28.1 28.1-73.7 0-101.8L274.9 34.3zM200 224a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM96 200a24 24 0 1 1 0 48 24 24 0 1 1 0-48zM224 376a24 24 0 1 1 0-48 24 24 0 1 1 0 48zM352 200a24 24 0 1 1 0 48 24 24 0 1 1 0-48zM224 120a24 24 0 1 1 0-48 24 24 0 1 1 0 48zm96 328c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-192c0-35.3-28.7-64-64-64l-114.3 0c11.6 36 3.1 77-25.4 105.5L320 413.8l0 34.2zM480 328a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg>
       <div class="icon-text">Dice</div>
+    </div>
+
+    <div class="icon" role="button" tabindex="0" data-window="kallax-window" style="top: 330px; right: 120px;">
+      <svg class="fa" viewBox="0 0 640 512" aria-hidden="true"><path fill="currentColor" d="M480 96H160C71.6 96 0 167.6 0 256s71.6 160 160 160c44.8 0 85.2-18.4 114.2-48h91.5c29 29.6 69.5 48 114.2 48 88.4 0 160-71.6 160-160S568.4 96 480 96zM256 276c0 6.6-5.4 12-12 12h-52v52c0 6.6-5.4 12-12 12h-24c-6.6 0-12-5.4-12-12v-52H92c-6.6 0-12-5.4-12-12v-24c0-6.6 5.4-12 12-12h52v-52c0-6.6 5.4-12 12-12h24c6.6 0 12 5.4 12 12v52h52c6.6 0 12 5.4 12 12v24zm208 64c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32zm48-96c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32z"/></svg>
+      <div class="icon-text">Kallax</div>
+    </div>
+
+    <!-- Custom inline SVG: 2x2 Reversi board with diagonal solid and ringed discs -->
+    <div class="icon" role="button" tabindex="0" data-window="reversi-window" style="top: 430px; right: 120px;">
+      <svg class="fa" viewBox="0 0 448 512" aria-hidden="true">
+        <path fill="currentColor" fill-rule="evenodd" d="M72 48h304c30.9 0 56 25.1 56 56v304c0 30.9-25.1 56-56 56H72c-30.9 0-56-25.1-56-56V104c0-30.9 25.1-56 56-56zm-16 40v156h156V88H56zm180 0v156h156V88H236zM56 268v156h156V268H56zm180 0v156h156V268H236z"/>
+        <circle fill="currentColor" cx="134" cy="166" r="46"/>
+        <circle fill="currentColor" cx="314" cy="346" r="46"/>
+        <circle fill="none" stroke="currentColor" stroke-width="24" cx="314" cy="166" r="34"/>
+        <circle fill="none" stroke="currentColor" stroke-width="24" cx="134" cy="346" r="34"/>
+      </svg>
+      <div class="icon-text">Reversi</div>
     </div>
 
     <div class="icon" role="button" tabindex="0" id="return-icon" style="bottom: 130px; right: 30px;">
@@ -302,6 +321,120 @@
           <p class="dice-stats-title">2d6 rolls this session: <span id="dice-count">0</span></p>
           <div class="dice-hist" id="dice-hist"></div>
         </div>
+      </div>
+    </div>
+
+    <div class="window" id="kallax-window" tabindex="-1" style="top: 52px; left: 460px; width: 408px; display: none;">
+      <div class="title-bar">
+        <div class="title-text">Kallax.app</div>
+        <div class="title-controls">
+          <button type="button" class="title-bar-btn min-btn" aria-label="Collapse window"></button>
+          <button type="button" class="title-bar-btn close-btn" aria-label="Close window"></button>
+        </div>
+      </div>
+      <div class="window-content kallax-app">
+        <div class="kallax-stage">
+          <div class="kallax-board-wrap">
+            <canvas id="kallax-board" width="240" height="480" tabindex="0"
+              aria-label="Kallax block-packing board. Use arrow keys or WASD to move, up or Z to rotate, space to drop, C to hold, P to pause."></canvas>
+            <div class="kallax-overlay" id="kallax-overlay" role="status" aria-live="polite">
+              <div class="kallax-ov-title" id="kallax-ov-title">KALLAX</div>
+              <p class="kallax-ov-sub" id="kallax-ov-sub">Shelf at 98%. Fit one more.</p>
+              <p class="kallax-ov-meta" id="kallax-ov-meta" hidden></p>
+              <div class="kallax-ov-actions">
+                <button type="button" class="win-btn kallax-primary" id="kallax-start">Start</button>
+                <button type="button" class="win-btn" id="kallax-ov-restart" hidden>Restart</button>
+              </div>
+            </div>
+          </div>
+          <aside class="kallax-side" aria-label="Game status">
+            <div class="kallax-box">
+              <span class="kallax-label">Hold</span>
+              <canvas id="kallax-hold" width="96" height="48" aria-hidden="true"></canvas>
+            </div>
+            <div class="kallax-box">
+              <span class="kallax-label">Next</span>
+              <canvas id="kallax-next" width="96" height="148" aria-hidden="true"></canvas>
+            </div>
+            <dl class="kallax-stats">
+              <div><dt>Score</dt><dd id="kallax-score">0</dd></div>
+              <div><dt>Best</dt><dd id="kallax-best">0</dd></div>
+              <div><dt>Lines</dt><dd id="kallax-lines">0</dd></div>
+              <div><dt>Level</dt><dd id="kallax-level">1</dd></div>
+            </dl>
+            <div class="kallax-actions">
+              <button type="button" class="win-btn" id="kallax-pause" disabled>Pause</button>
+              <button type="button" class="win-btn" id="kallax-restart">New</button>
+              <button type="button" class="win-btn kallax-wide" id="kallax-mute">Mute sound</button>
+            </div>
+          </aside>
+        </div>
+        <p class="kallax-hint">←→ move · ↑/Z rotate · ↓ soft · Space drop · C hold · P pause</p>
+        <div class="kallax-pad" id="kallax-pad" aria-label="Touch controls">
+          <div class="kallax-pad-group">
+            <button type="button" class="win-btn kallax-key" data-kx="left" aria-label="Move left">
+              <svg class="fa" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="win-btn kallax-key" data-kx="down" aria-label="Soft drop">
+              <svg class="fa" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="win-btn kallax-key" data-kx="right" aria-label="Move right">
+              <svg class="fa" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+          <div class="kallax-pad-group">
+            <button type="button" class="win-btn kallax-key kallax-key-text" data-kx="hold" aria-label="Hold piece">HOLD</button>
+            <button type="button" class="win-btn kallax-key" data-kx="rotCW" aria-label="Rotate">
+              <svg class="fa" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-2.64-6.36M21 4v5h-5"/></svg>
+            </button>
+            <button type="button" class="win-btn kallax-key kallax-key-drop" data-kx="drop" aria-label="Hard drop">
+              <svg class="fa" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="window" id="reversi-window" tabindex="-1" style="top: 64px; left: 420px; width: 392px; display: none;">
+      <div class="title-bar">
+        <div class="title-text">Reversi.app</div>
+        <div class="title-controls">
+          <button type="button" class="title-bar-btn min-btn" aria-label="Collapse window"></button>
+          <button type="button" class="title-bar-btn close-btn" aria-label="Close window"></button>
+        </div>
+      </div>
+      <div class="window-content reversi-app">
+        <div class="reversi-hud">
+          <div class="rev-card p1" id="rev-card-1">
+            <span class="rev-pip p1" aria-hidden="true"></span>
+            <span class="rev-name" id="rev-name-1">You</span>
+            <span class="rev-count" id="rev-count-1">2</span>
+          </div>
+          <div class="rev-card p2" id="rev-card-2">
+            <span class="rev-count" id="rev-count-2">2</span>
+            <span class="rev-name" id="rev-name-2">CPU</span>
+            <span class="rev-pip p2" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="rev-meter" aria-hidden="true">
+          <span class="rev-meter-p1" id="rev-meter-1" style="width: 50%"></span>
+          <span class="rev-meter-p2" id="rev-meter-2" style="width: 50%"></span>
+        </div>
+        <div class="reversi-board" id="reversi-board" role="grid" aria-label="Reversi 8 by 8 board"></div>
+        <p class="reversi-status" id="reversi-status" role="status" aria-live="polite">Your turn · 4 moves</p>
+        <div class="reversi-toolbar">
+          <div class="rev-modes" role="group" aria-label="Game mode">
+            <button type="button" class="win-btn rev-mode" data-rev-mode="casual" aria-pressed="true">Casual</button>
+            <button type="button" class="win-btn rev-mode" data-rev-mode="sharp" aria-pressed="false">Sharp</button>
+            <button type="button" class="win-btn rev-mode" data-rev-mode="2p" aria-pressed="false">2P</button>
+          </div>
+          <div class="rev-actions">
+            <button type="button" class="win-btn" id="rev-undo" disabled>Undo</button>
+            <button type="button" class="win-btn" id="rev-new">New</button>
+            <button type="button" class="win-btn" id="rev-mute">Mute</button>
+          </div>
+        </div>
+        <p class="reversi-meta" id="reversi-meta">Flank opponent discs to flip them.</p>
       </div>
     </div>
 
