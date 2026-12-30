@@ -10,7 +10,8 @@ Former professor and researcher at the Universidad de Guadalajara (synchronizati
 - **Projects**: el Meeple (elmeeple.com, board game price comparator for Mexico, with La Matatena),
   MTTN AutoSubs and MTTN PaperCraft Studio (github.com/la-matatena, DaVinci Resolve tools),
   Shelf Shuffler (`shelf-shuffle`), Board Game Challenge Tracker (`boardgame-challenge-tracker`, 3D-printable
-  OpenSCAD board for 10x10/5x5 challenges), La Matatena
+  OpenSCAD board for 10x10/5x5 challenges), Bell & Bar (zapata131.github.io/bell-and-bar, repo `bell-and-bar`,
+  offline workout tracker PWA), La Matatena
 - **Research**:
   - Solís-Perales, Zapata, Obregón-Pulido. "Synchronization in Time-Varying and Evolving Complex Networks."
     *Mathematics* 8(11), 1939, 2020. doi:10.3390/math8111939
