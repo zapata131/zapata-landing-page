@@ -41,42 +41,89 @@ document.addEventListener('DOMContentLoaded', () => {
   const bootLog = $('boot-log');
   const bootLines = [
     'ZAPATA BIOS v1.1  (c) 1991-2026 Zapata Corp.',
-    'CPU: 1x Human/Nerd, Lvl. 40 ........ OK',
-    'Memory test: 640K should be enough ... OK',
+    'CPU: 1x Human/Nerd, Lvl. 40 ............ OK',
+    'Memory test: 640K should be enough ..... OK',
+    'Checking node_modules .................. 0 bytes (nice)',
     'Detecting drives: /dev/docs /dev/boardgames /dev/research',
-    'Loading identity.exe ................ OK',
-    'Loading b-sides.log ................. OK',
-    'Mounting research.pdf (read-only) ... OK',
-    'Integrating Lorenz system (rho=28) .. chaotic, as expected',
-    'Starting ZapataOS ...',
+    'Mounting /dev/boardgames ............... WARNING: shelf at 98% capacity',
+    'Checking Catan dice fairness ........... suspicious, proceeding anyway',
+    'Loading identity.exe ................... OK',
+    'Loading b-sides.log .................... OK',
+    'Mounting research.pdf (read-only) ...... OK',
+    'Integrating Lorenz system (rho=28) ..... chaotic, as expected',
+    'Calibrating passive voice detector ..... 3 offenses found (fixed)',
+    'Syncing Bell & Bar (offline-only) ...... skipping cloud, lifting heavy',
+    'Locale: es_MX running on de_DE ......... craving tacos',
+    'Starting ZapataOS ...................... READY',
   ];
   let bootTimer = null;
+  let bootDone = false;
+  let bootIndex = 0;
+
+  function showBootPrompt() {
+    bootDone = true;
+    const prompt = document.createElement('span');
+    prompt.className = 'boot-prompt';
+    prompt.textContent = '\nPress any key or click to continue ';
+    const cursor = document.createElement('span');
+    cursor.className = 'boot-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    cursor.textContent = '_';
+    prompt.append(cursor);
+    bootLog.append(prompt);
+    boot.scrollTop = boot.scrollHeight;
+  }
 
   function finishBoot() {
     clearTimeout(bootTimer);
     boot.hidden = true;
     sessionStorage.setItem('zos-booted', '1');
-    document.removeEventListener('keydown', finishBoot);
-    boot.removeEventListener('click', finishBoot);
+    document.removeEventListener('keydown', onBootKey);
+    boot.removeEventListener('click', onBootClick);
+  }
+
+  function advanceBoot() {
+    if (!bootDone) {
+      clearTimeout(bootTimer);
+      while (bootIndex < bootLines.length) {
+        bootLog.append(bootLines[bootIndex++] + '\n');
+      }
+      showBootPrompt();
+      return;
+    }
+    finishBoot();
+  }
+
+  function onBootKey(e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (['Shift', 'Control', 'Alt', 'Meta', 'CapsLock'].includes(e.key)) return;
+    e.preventDefault();
+    advanceBoot();
+  }
+
+  function onBootClick() {
+    advanceBoot();
   }
 
   function runBoot() {
     if (reduced.matches) return;
+    clearTimeout(bootTimer);
     bootLog.textContent = '';
+    bootDone = false;
+    bootIndex = 0;
     boot.hidden = false;
-    let i = 0;
     const next = () => {
-      if (i < bootLines.length) {
-        bootLog.textContent += bootLines[i++] + '\n';
-        bootTimer = setTimeout(next, 140 + Math.random() * 120);
+      if (bootIndex < bootLines.length) {
+        bootLog.append(bootLines[bootIndex++] + '\n');
+        boot.scrollTop = boot.scrollHeight;
+        bootTimer = setTimeout(next, 180 + Math.random() * 140);
       } else {
-        bootLog.textContent += '\n[press any key]';
-        bootTimer = setTimeout(finishBoot, 500);
+        showBootPrompt();
       }
     };
     next();
-    document.addEventListener('keydown', finishBoot);
-    boot.addEventListener('click', finishBoot);
+    document.addEventListener('keydown', onBootKey);
+    boot.addEventListener('click', onBootClick);
   }
 
   if (!sessionStorage.getItem('zos-booted')) runBoot();

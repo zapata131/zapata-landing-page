@@ -524,6 +524,7 @@ body {
   color: var(--green);
   padding: 32px;
   cursor: pointer;
+  overflow-y: auto;
 }
 
 .boot-screen[hidden] {
@@ -534,6 +535,26 @@ body {
   margin: 0;
   font: 14px/1.6 var(--font-code);
   white-space: pre-wrap;
+}
+
+.boot-prompt {
+  color: var(--yellow);
+}
+
+.boot-cursor {
+  animation: boot-blink 1s steps(1) infinite;
+}
+
+@keyframes boot-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-cursor {
+    animation: none;
+  }
 }
 
 /* Real buttons for window controls */
